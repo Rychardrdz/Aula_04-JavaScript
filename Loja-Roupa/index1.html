@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Roupas</title>
+</head>
+
+<body>
+    <h1>Bem Vindo a Nossa Loja de Roupas</h1>
+    <button onclick="mostrarDetalhes('Camiseta', 'R$ 50,00')">Camiseta</button>
+    <button onclick="mostrarDetalhes('Calça', 'R$ 120,00')">Calça</button>
+    <button onclick="mostrarDetalhes('Vestido', 'R$ 200,00')">Vestido</button>
+    <div id="modal"style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+        <div style="background: white; padding: 30px; max-width: 400px; margin: auto; border-radius: 10px;">
+            <h2 id="modal-titulo"></h2>
+            <p id="modal-preco"></p>
+            <button onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+    <div id="resultado" class="resultado"></div>
+
+    <script>
+        function mostrarModal(titulo, preco) {
+            document.getElementById('modal-titulo').innerText = titulo;
+            document.getElementById('modal-preco').innerText = preco;
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function fecharModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function mostrarDetalhes(nome, preco) {
+            mostrarModal(nome, preco);
+        }
+    </script>
+</body>
+
+</html>
